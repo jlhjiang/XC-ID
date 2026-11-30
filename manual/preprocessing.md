@@ -107,8 +107,13 @@ STAR --genomeDir "$GENOME_DIR" \
 samtools index WASP_Aligned.sortedByCoord.out.bam
 ```
 
-The resulting `WASP_Aligned.sortedByCoord.out.bam` and your `variants.vcf` are exactly the two inputs XC-ID needs:
+The resulting `WASP_Aligned.sortedByCoord.out.bam` and your `variants.vcf` are exactly the two inputs XC-ID needs. STARsolo also writes its filtered cell barcodes to `WASP_Solo.out/Gene/filtered/barcodes.tsv`; we recommend passing this to `--cells` so XC-ID only counts real cells rather than every barcode in the BAM (empty droplets and background barcodes add noise):
 
 ```bash
-xcid --vcf variants.vcf --bam WASP_Aligned.sortedByCoord.out.bam --out-results results.tsv
+xcid --vcf variants.vcf \
+     --bam WASP_Aligned.sortedByCoord.out.bam \
+     --cells WASP_Solo.out/Gene/filtered/barcodes.tsv \
+     --out-results results.tsv
 ```
+
+`--cells` accepts any .txt/.tsv with one barcode per line, so you can also pass your own curated barcode list (e.g. after QC or cell type filtering).

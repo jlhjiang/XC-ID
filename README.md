@@ -77,18 +77,20 @@ xcid --vcf /path/to/variants.vcf --bam /path/to/aligned.bam --out-results /path/
 
 ### 3. Useful parameters
 
-Python API arguments now match the CLI flag names directly (e.g. `chrom` <-> `--chrom`, `seed` <-> `--seed`), so options translate one-to-one between the two interfaces.
+We recommend passing a filtered cells file with `--cells` to restrict the haplotype counts matrices to real cells (rather than every barcode seen in the BAM), which removes empty droplets/background barcodes and helps denoise the results. The file should be a .txt or .tsv with one barcode per line. If you aligned with STARsolo, use its filtered barcodes file directly:
 
-It is often helpful to increase the number of bootstraps (default 100) to 500 or 1000 for better sensitivity in "lower quality" datasets. Try this if you are getting lots of `unknown` cell labels in the results.
-
-You can also finetune the haplotype counts matrices by providing a filtered cells file, which should be a .txt or .tsv file with one barcode per line. This can be the filtered `features.tsv` file from the STAR+WASP output.
+```bash
+xcid --vcf variants.vcf --bam WASP_Aligned.sortedByCoord.out.bam \
+     --cells WASP_Solo.out/Gene/filtered/barcodes.tsv \
+     --out-results results.tsv
+```
 
 | Parameter | API argument | CLI flag | Description |
 |------------|---------------|-----------|--------------|
 | VCF file(s) | `vcf` | `--vcf` | One or more VCF files with heterozygous SNP positions |
 | BAM file(s) | `bam` | `--bam` | One or more STAR+WASP aligned BAM files |
 | Chromosome | `chrom` | `--chrom` | Chromosome name as it appears in the BAM/VCF (default: `chrX`) |
-| Filtered cells | `cells` | `--cells` | Allowed cell barcodes for constructing the counts matrices |
+| Filtered cells | `cells` | `--cells` | Allowed cell barcodes for constructing the counts matrices (recommended: STARsolo's `WASP_Solo.out/Gene/filtered/barcodes.tsv`) |
 | Number of random initializations | `n_init` | `--n-init` | Default = 10 (main phasing; the lowest-energy configuration is kept) |
 | Number of bootstraps | `n_boot` | `--n-boot` | Default = 100 (each bootstrap reruns the phasing from a single random initialization) |
 | Number of parallel jobs | `n_jobs` | `--n-jobs` | Default = -1 (use all available cores); also parallelizes reading multiple BAM files |
