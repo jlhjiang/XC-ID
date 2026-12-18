@@ -41,7 +41,7 @@ pip install -e .
 ### 1. Preprocessing
 
 XC-ID requires:
-- **BAM files** aligned with STAR using WASP tagging (`--waspOutputMode SAMtag`)  
+- **BAM files** aligned with STAR (>= 2.7.9a) using WASP tagging (`--waspOutputMode SAMtag`)  
 - **VCF files** containing heterozygous SNP positions for phasing
 
 Preprocessing pipelines can vary depending on your data type. A basic setup only requires a single STAR+WASP alignment step.
